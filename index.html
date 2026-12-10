@@ -99,6 +99,13 @@ nav a{color:#334155}nav a[aria-current="page"]{color:var(--blue)}
 .cta-card p{color:var(--slate);font-size:15px}
 .cta-card .link{margin-top:auto;padding-top:8px}
 
+/* intro offer */
+.offer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;background:var(--navy);color:#fff;font-size:14px;padding:10px 20px;text-align:center}
+.offer b{color:var(--sky)}
+.offer a{color:#fff;text-decoration:underline;font-weight:600}
+.offer-box{max-width:720px;margin:20px auto 0;background:#fff;border:1px solid var(--blue);border-radius:12px;padding:16px 20px;text-align:center;font-size:15px;color:var(--slate)}
+.offer-box strong{color:var(--navy)}
+
 /* pricing */
 .toggles{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .seg{display:flex;gap:4px;background:#fff;border:1px solid #CBD5E1;border-radius:10px;padding:4px}
@@ -235,6 +242,7 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ju
 <a href="#contact" class="btn btn-ghost">Book a demo</a>
 </div>
 <p class="fine">Works offline · No telemetry · Changes nothing on your devices</p>
+<p class="fine"><strong style="color:var(--blue)">Introductory prices until 1 March 2027.</strong> Buy now and get 2 extra months added to your agreement.</p>
 </div>
 <div class="app-stage">
 <div class="app" role="img" aria-label="CauseScout Network dashboard: one access point is losing replies, and CauseScout explains what that means">
@@ -339,8 +347,10 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ju
 <div class="prod-copy">
 <div class="eyebrow">Site AI · Network Pro</div>
 <h2>An AI that learns your site. Not your secrets.</h2>
-<p class="lead">It learns what is normal at each site and tells you what is not. A model on your own PC explains it, offline too.</p>
+<p class="lead">It learns what is normal at each site and tells you what is not. Use your own AI model and teach it your products, components and earlier cases, so its answers fit your installations.</p>
 <ul class="ticks">
+<li>Bring your own AI: a local model or your own cloud provider</li>
+<li>Teach it your own products, components and earlier cases</li>
 <li>Runs locally, with no internet needed</li>
 <li>Names and addresses become codes before anything leaves</li>
 <li>You see exactly what would be sent</li>
@@ -350,8 +360,9 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ju
 <div class="app-bar"><span class="dots"><i></i><i></i><i></i></span><span class="app-title">Site AI</span><span class="app-sub">Line 2 · Hall B</span></div>
 <div class="app-body" style="padding:16px;display:flex;flex-direction:column;gap:12px">
 <div class="ai-card"><div class="explain-k">What is unusual now</div><p><b>AP-Hall-B</b> loses replies every weekday between 06:00 and 06:20. It did not do this last week.</p></div>
+<div class="ai-card"><div class="explain-k">Your own knowledge</div><p>Products, components and 57 earlier cases from your own service history.</p></div>
 <div class="ai-card"><div class="explain-k">Ask about this site</div><div class="ai-q">Why do the cameras behind one switch drop at night?</div></div>
-<div class="ai-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span><div class="explain-k">The model on this PC</div><span class="mono" style="font-size:13px">phi4-mini · runs offline</span></span><b class="tag on">ready</b></div>
+<div class="ai-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span><div class="explain-k">Your AI model</div><span class="mono" style="font-size:13px">your own model · runs offline</span></span><b class="tag on">ready</b></div>
 </div>
 </div>
 </div>
@@ -419,6 +430,7 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ju
 </div>
 </div>
 <p class="fine" style="text-align:center;margin-top:16px"><strong style="color:var(--navy)">Founding customers:</strong> 30% off and your price locked for 24 months. First 20 customers.</p>
+<div class="offer-box"><strong>Introductory prices until 1 March 2027.</strong> Buy before then and we add 2 extra months to your agreement at no cost.</div>
 </div>
 </section>
 
@@ -572,6 +584,8 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ju
 <details><summary>How do I start the free trial?</summary><p>Download CauseScout Network and start the 14-day trial straight from the app. Everything is open while you try it.</p></details>
 <details><summary>What is free, with no licence?</summary><p>The dashboard, your own site data, the internet speed test and three monitoring checks stay free.</p></details>
 <details><summary>How do I buy Machine or Complete?</summary><p>They can't be bought in the app yet. <a href="mailto:info@causescout.com?subject=CauseScout%20quote">Contact us</a> and we'll send a quote.</p></details>
+<details><summary>What is the introductory offer?</summary><p>The prices shown are introductory prices until 1 March 2027. If you buy before then, we add 2 extra months to your agreement at no cost.</p></details>
+<details><summary>Can I use my own AI model?</summary><p>Yes. Site AI works with a model on your own PC, offline, or with your own cloud provider. You can teach it your own products, components and earlier cases, so its answers fit your installations.</p></details>
 <details><summary>Yearly or monthly?</summary><p>Both are subscriptions. Paying month by month costs about a fifth more. Nothing is sold outright.</p></details>
 <details><summary>Can I move from Standard to Pro?</summary><p>Yes, at any time. Nothing is paid twice.</p></details>
 <details><summary>Does it work on sites with no internet?</summary><p>Yes. A licence can be for one PC, a site or several PCs, and it works offline.</p></details>
