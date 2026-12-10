@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CauseScout – Find the cause. Show the evidence.</title>
+<meta name="description" content="CauseScout finds the cause when a network or a machine does not work as it should, and shows the evidence.">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#002820;--blue:#00876A;--sky:#00C896;--slate:#475569;--muted:#64748B;--line:#E2E8F0;--mist:#F3F7F5;--tint:#E0F5EE}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:84px}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--navy);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{color:var(--navy)}
+img,svg{display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+.sec{padding:104px 0}
+.mist{background:var(--mist)}
+.navy{background:var(--navy);color:#fff}
+h1,h2,h3,p{margin:0}
+h1{font-size:56px;line-height:1.06;font-weight:700;letter-spacing:-1.8px}
+h2{font-size:40px;line-height:1.12;font-weight:700;letter-spacing:-1.2px}
+h3{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-0.3px}
+.lead{font-size:19px;line-height:1.55;color:var(--slate)}
+.eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:1.6px;text-transform:uppercase}
+.head{max-width:640px;display:flex;flex-direction:column;gap:16px;margin-bottom:56px}
+.head.center{margin-left:auto;margin-right:auto;text-align:center;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:8px;font-size:16px;font-weight:600;border:1px solid transparent;white-space:nowrap}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:#006E56;color:#fff}
+.btn-ghost{background:#fff;color:var(--navy);border-color:#CBD5E1}.btn-ghost:hover{border-color:var(--navy);color:var(--navy)}
+.btn-line{background:transparent;color:#fff;border-color:#3F6B5E}.btn-line:hover{border-color:#fff;color:#fff}
+.link{font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.badge{display:inline-block;background:var(--tint);color:var(--blue);font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;letter-spacing:0}
+.icon{width:44px;height:44px;border-radius:10px;background:var(--tint);display:flex;align-items:center;justify-content:center;flex:none}
+
+/* header */
+header{border-bottom:1px solid var(--line);background:rgba(255,255,255,.96);position:sticky;top:0;z-index:10;backdrop-filter:blur(8px)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:16px 0}
+.logo{display:flex;align-items:center;gap:10px;color:var(--navy);font-size:21px;letter-spacing:-0.5px}
+.logo:hover{color:var(--navy)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;font-size:15px;font-weight:500}
+nav a{color:#334155}nav a[aria-current="page"]{color:var(--blue)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:64px}
+.hero-copy{display:flex;flex-direction:column;gap:24px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.fine{font-size:14px;color:var(--muted)}
+
+/* mockups */
+.mock{background:var(--navy);border-radius:16px;padding:20px;box-shadow:0 24px 48px rgba(0,40,32,.18);color:#fff;font-size:14px}
+.mock-top{display:flex;justify-content:space-between;gap:12px;padding:2px 4px 14px;font-weight:600}
+.rows{background:#0B3A2E;border-radius:10px;overflow:hidden;color:#E2E8F0}
+.r{display:grid;grid-template-columns:1.3fr 1fr .8fr 1fr;padding:12px 16px;border-top:1px solid #14503F}
+.r.h{border-top:0;color:#94A3B8;font-size:12px;font-weight:600;letter-spacing:.5px}
+.ok{color:#4ADE80}.warn{color:#FBBF24}.bad{color:#F87171}
+.cause{margin-top:14px;background:var(--blue);border-radius:10px;padding:14px 16px;line-height:1.5}
+.bar-row{display:flex;flex-direction:column;gap:6px;padding:12px 16px;border-top:1px solid #14503F}
+.bar-row:first-child{border-top:0}
+.track{height:6px;border-radius:3px;background:#14503F;overflow:hidden}
+.fill{height:100%;background:var(--sky);border-radius:3px}
+
+/* logos strip */
+.strip{border-bottom:1px solid var(--line)}
+.strip .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 40px;padding-top:28px;padding-bottom:28px;font-size:15px;color:var(--muted)}
+.strip strong{color:var(--navy);font-weight:600}
+
+/* product rows */
+.prod{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.prod+.prod{margin-top:120px}
+.prod.flip .prod-copy{order:2}
+.prod-copy{display:flex;flex-direction:column;gap:20px}
+.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ticks li{display:flex;gap:12px;font-size:16px;line-height:1.5}
+.ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300876A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") no-repeat center/contain}
+.dark .ticks li::before{filter:brightness(1.6)}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tile{display:flex;flex-direction:column;gap:12px}
+.tile p{font-size:15px;color:var(--slate);line-height:1.5}
+.navy .tile p{color:#CBD5E1}
+.navy .icon{background:#0B3A2E}
+
+/* stat */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.stat{border-top:2px solid var(--blue);padding-top:20px;display:flex;flex-direction:column;gap:6px}
+.stat strong{font-size:40px;letter-spacing:-1px;line-height:1.1}
+.stat span{color:var(--slate);font-size:15px}
+
+/* cta cards */
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cta-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:10px;color:var(--navy)}
+.cta-card:hover{border-color:var(--blue);color:var(--navy)}
+.cta-card p{color:var(--slate);font-size:15px}
+.cta-card .link{margin-top:auto;padding-top:8px}
+
+/* pricing */
+.toggles{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.seg{display:flex;gap:4px;background:#fff;border:1px solid #CBD5E1;border-radius:10px;padding:4px}
+.seg button{min-height:44px;min-width:64px;padding:0 16px;border:0;border-radius:7px;font:600 15px Inter,sans-serif;cursor:pointer;background:transparent;color:var(--navy)}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.group-title{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin:0 0 20px}
+.group-title p{color:var(--slate)}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:20px}
+.plan.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.plan .who{font-size:15px;color:var(--slate)}
+.plan.dark .who{color:#CBD5E1}
+.price{font-size:44px;font-weight:700;letter-spacing:-1.5px;line-height:1}
+.price small{font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0}
+.plan.dark .price small,.plan.dark .sub{color:#94A3B8}
+.sub{font-size:13px;color:var(--muted);margin-top:8px}
+.plan .ticks li{font-size:15px}
+.plan .btn{margin-top:auto}
+.addon{margin-top:20px;background:#fff;border:1px dashed #CBD5E1;border-radius:14px;padding:20px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.complete{border-radius:16px;padding:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px}
+
+/* compare */
+details.compare{background:#fff;border:1px solid var(--line);border-radius:14px}
+details.compare summary{cursor:pointer;list-style:none;padding:20px 24px;font-weight:600;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+details.compare summary::-webkit-details-marker{display:none}
+details.compare[open] summary .chev{transform:rotate(180deg)}
+.tablebox{overflow-x:auto;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{padding:12px 20px;text-align:left;border-top:1px solid var(--line)}
+thead th{border-top:0;font-size:13px;color:var(--muted);font-weight:600}
+td.c{text-align:center;width:120px}
+tr.grp th{background:var(--mist);font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.y{color:var(--blue);font-weight:700}.n{color:#CBD5E1}
+
+/* faq */
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:22px 0;font-size:17px;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--blue)}
+.faq details[open] summary::after{content:"–"}
+.faq p{padding:0 0 22px;color:var(--slate);max-width:760px}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;color:var(--muted)}
+
+@media (max-width:900px){
+  .hero,.prod{grid-template-columns:1fr;gap:40px}
+  .prod.flip .prod-copy{order:0}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards3,.stats,.plans{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .sec{padding:64px 0}
+  h1{font-size:38px;letter-spacing:-1px}
+  h2{font-size:30px}
+  .tiles{grid-template-columns:1fr}
+  .mock{font-size:12px}
+  .complete{padding:28px}
+  nav{gap:8px 18px}
+  header{position:static}
+  nav .btn{display:none}
+}
+
+/* app replicas */
+.app{background:#EEF1EF;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,40,32,.22),0 0 0 1px rgba(0,40,32,.08);color:#1F2A27;font-size:13px}
+.app-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#fff;border-bottom:1px solid #DDE3E0}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#D5DBD8}
+.app-title{font-weight:600;font-size:13px}
+.app-sub{margin-left:auto;color:#5E6B66;font-size:12px}
+.pill-crit{margin-left:auto;background:#D9363E;color:#fff;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.app-body{background:#F4F6F5}
+.app-row{display:grid;grid-template-columns:1.1fr 1.5fr .6fr .95fr;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid #E3E8E5;border-left:3px solid transparent}
+.app-row small{display:block;color:#6B7873;font-size:11px}
+.app-head{font-size:11px;color:#6B7873;font-weight:600;background:#fff}
+.app-row.g{border-left-color:#22A447}.app-row.o{border-left-color:#E8734A}.app-row.r{border-left-color:#D9363E}
+.app-row.sel{background:#DCE7F0}
+.mono{font-family:ui-monospace,Consolas,"Cascadia Mono",monospace}
+.num{text-align:right}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:5px;color:#fff;white-space:nowrap}
+.tag.on{background:#22A447}.tag.lose{background:#E8734A}.tag.down{background:#D9363E}
+.app-stage{position:relative;padding-bottom:240px}
+.explain{position:absolute;right:-16px;bottom:0;width:320px;background:#FFFBF2;border:1px solid #F0D9A8;border-left:4px solid #F2B233;border-radius:10px;padding:14px 16px;box-shadow:0 20px 40px rgba(0,40,32,.2);font-size:12.5px;color:#2B3532}
+.explain p{margin:4px 0 0;line-height:1.45;color:#3F4B47}
+.explain-k{font-size:11px;font-weight:700;color:#5E6B66}
+.explain-h{font-weight:700;font-size:13.5px;margin-top:4px;color:#1F2A27}
+.explain-b{display:flex;gap:16px;margin-top:10px;font-weight:600;color:#1F2A27}
+.graph{background:#fff;border-radius:8px;border-left:3px solid;overflow:hidden}
+.graph.o{border-left-color:#E8734A}.graph.g{border-left-color:#22A447}
+.graph-h{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;font-size:12px;flex-wrap:wrap}
+.graph svg{display:block;width:100%;height:90px;background:#0B100F}
+.ai-card{background:#fff;border:1px solid #E3E8E5;border-radius:8px;padding:12px 14px}
+.ai-card p{margin:4px 0 0;line-height:1.45}
+.ai-q{margin-top:8px;border:1px solid #D5DBD8;border-radius:6px;padding:8px 10px;color:#6B7873}
+.bar-l{height:6px;border-radius:3px;background:#E3E8E5;margin-top:8px;overflow:hidden}.bar-l i{display:block;height:100%;background:#22A447;border-radius:3px}.ev{display:block;margin-top:6px;color:#6B7873;font-size:11.5px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.step{display:flex;flex-direction:column;gap:10px}
+.step .n{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.step p{color:var(--slate);font-size:16px}
+@media (max-width:900px){.steps{grid-template-columns:1fr}.explain{right:0}}
+@media (max-width:600px){.app-row{grid-template-columns:1fr 1.2fr .9fr;font-size:12px}.app-row>span:nth-child(3){display:none}.explain{position:relative;width:auto;right:auto;margin-top:16px}.app-stage{padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap bar">
+<a href="#home" class="logo">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAA06UlEQVR42u19d5RV1fX/55RbX53Xy1RmGGYG6V2a4CAggoDBhmKNPRo7RhNCFCv23r/WqMRgV6QjFgRBsSB2VHoZmPbKLfv3xxsIGk3UkETzY69111vrrffuOXf3vc/e+wJ7YS/shb2wF/bCXtgLe2Ev7IX/30D8F9bku33y//LzszYc7L4n+p+nuqJISPkN2sspU6b8x4jRtpbctbgQkFL+z+OdA2CDBw/uGovFXvH7Y8906tT7V0RvewRnu3OkbPv8d3D7rntzzkD0tqdztz7j/cHYX2Kx2ML6+vpOANh/khn+kyAZYygpKX1EVUF17U2KhnUCC34ejVdde/zRh3TTdeXb6pHtQTUDANB1BccdNa5LJNHuCrCizyMhnaorDFIVRmVlZXfvFNL/WQkYMKDv4FBRcF37Cp0uON6bv+Q4narLJAEeVzFiC+rqupx0990XxXdTUexfRD6E4HjiiWnRjp26nqgYsQWAx60sUeji43W65ERPvqpMo1BRcP2gQYP6tf2H/6+qIQYAp556akk4mv6zYWh0wsE6ffiUP/vcTQaN7C/J9KgE+LdEYqX3nX768alvGe4fTfCzzz45HU+U3QUENpumRsP7SXrmWo1Wz/RkTx6vkWmoFIsV/+XMM08q3QME/8VIAhRFol+/fhMgAmviEUkPX2k69KE3/+XTmn3d2Tq1KxHk90dWEJH2E9QRAyCISBSFYkvL0pKuOUujL57RbFqt55+YptqpmCDwwNc9e/Y8XFUV/AuE/sVKggCAZx6ZHkkVV9wBGLRfL0lfzfLaj16Vdk88NJ6NBDkVl1ZdxhgwePDgH+ymTJgwQTAGtGtXfWHQx+n4w+LZB6el3K9eNO3hAyUBOsUSZffcf8uUxM/BJRZt3oH8L4ifAAApBQ7Yf8AIRQ+tCvhV8vlDTueOpe6JhwRsQMsdfvghnX8Eh3IA7De/mVQJZrROHO2zu3Yucb3+iOP3qySU0Or6IfuO2c3GiP8C8+3Ed2Ftzti3H0D+BzlilzQQrfLFYskXBAd5/XH7tKNSdr+ukjQz9ioRsR+ILKGqEoY3/lKXDpJOPTJle31xR3JQJBJ/iTYv9u1hL+uHqt1v4HQXyvv06XNgPFlxR0VV3cSbrzo/pany7/74n/CLe/TooQDADTdMi3u9ni2KVJ2KspRzxW+LbF0VVFfX5dc/gGMFAPTs2edwVZE09ZSQ1b4i7UipOV6vZ9sN06bFd1/rPxTs7SKypkrcc/P5qYqquoml5bXXDhw4cCgCgZBTlpTk96kE5tshjeTzNXVdfn3llJNKdU35O9H5dxJjJ2K6du16gqoIEmrAOuLAEufEsboD5tn26N0Xxf+BvmYA+GsvXRsCfOuPHKk5R48rcaQWshSFU+fOnU/9NyOffTvCZgB0TcHF502q7NChy8lSTz4L5t/h96lUkVbI7w8SVCP86QF9lfyamUb+5vMUOngQJ79PIcDbJI3k3LKKDueeddbEDoau/l1g1bbgnhZjoSgKEonEXCk4BUNp+8aLknZVMaOiUMlDbbr7u6RASMERjpXdU5bgdMOFSTsUTdlScorG468REf836Hs2YcIE8Q2kM8A0VJw46ZCOxaUdzudafAHgzQQDKo0ZLOjGswV9+ZRpjd9fzQslsBaDB/cbC6i08DbNoSVe951HAvZXz5v2o1MlTagXFAkpBHjzUCKLy9rVTT768DHdTFMD/yYPyraNsD3lpk6cOLGDx2NmwDRncN8S96aLgjaYSgMH9hu+c8229XYaNQwduu8QQKXpZ/ntofsWu2C64zGN3IQJE+r2oJvJdnNc8Le0BrFDxhzYJ5mu/CN4eAngtaMhSYcfIOgv01XaONu03vtL2HYW+9zlD6gOoFDvHj0mQdcUGGZ0Xs+OgvKLfXZ9/yQdMChBD14WdjfMKbK3zTGtp65UaOIIQfGwSoCHmBpbHk9W/mnsqAN6E5EqBNvTGVYJAHV1dedqqiAmQ/ZFpxXbowYrruFNz/J4DAghvnGZhgbdk3hmeH+Vfn9KscVl2FYVTtXV1X9gBb6QezJ7LAQDERkj6gcPiCUqr4YIvwOYlI4rdNxoQc9fp1DjQtPa+LLffvTKkDt8cJz69UxR66KAPai7cDU9sqRNKoHRI/frD+j03LXSfm9GiFRPmjRvgtLpFI0fFqcnrom42+YH7MxrpjX7FpVOHCupJKEQmEngoY+KIuW3DBjQ7yDaON+7h4iwM5BS/T7f14qi0U2T087YIQoJoWZCRf53NE17c/erKOB7Wwil9aD9NHpgeomjazr5fN41PzGQ+17kE601Bw4cOCoUKb8VPPQpuEkVaYVOGSdo0e2qa71iWFtm+ZzHp0fcCSNjlEymSDMTBCVJr98XpEV3qDagUX39wOG76VyBQDD5fFWZIFrptc+dlCR/MEnpdIr8RSnSvGkqKUnQUWPjNPP6EDUv9DnOa4b12t2qe/7RkmrbKcSlQUIp+mJAv94T2tzan8xxU9pUBRGxrl1q/ywld689z2ePHWoQ4xoF/F7yef92eb1e8vs8xLhKQ3qodPcf/baqcuraufZhXdfavJJ/Sf1IxoAhg/qMUfTQp0zoVFup0IWTJC25T3FpmWG1vuJznrquiI4eHaeSkhSpnhR5A0lKpRLkK4rTsaMjRO+YdudqQaY3Nk8teJu7DBo75sgDuwKGff/vNWfbAj+VlaUokUhSSUmKSktSFI8nyONPkuFLU1Vlmo47JE7P31hE2YUeh97UrdVPavav9pcEaNS9a6ezRMFI/Ojgrs2W4K9/vTkciiTngRl5AE6HckmXnhYjbyBNpaXFTiqVsne/SkvSjjeQdqeemqDuHVQC4ACaVRRKzL33xmnRnyiZDIDknKNv725nADqNHiDo/T+rNq3QrfxrPufFW4ro2EOi1K5dijRfkjy+BMXjSSopTlI6naBEPEGJdJK+ftZHj1+qOoDujhtd3/fvVJqUHKFw+s8lCUG0QrNuOT9Mur+A/HQ6Tel0morTSSotSVEimSavP0WaN0mV7RI06eAYzb8jSPS+7px3lGIDCnXqWDu1zWP5MZ4SL3DrmaW6EV6ZjjG68XzTVSQnzkAXTIpSRXmCorEkJRMJSiSSlEgkKJlMUiKRpOLiJF10QoxUhZEqOd14ns8tSQgyPNFVl5x/cvsfaYgZAK5Igbq66smASr85VHHofcNZfHeQJo2LU1VlmnRPkkxfkmLxBBWnE5ROJSidSlEqlaLidIJ0X5KmnRYhWmHY7UoE+QPJpxXl7z05DoCddcqEDoCZu+lsxaHlHrdXlySFIkkqThduuPuVTieoOJ2keDxFgVCazGCKrj47QvSx4V55hmoDksrLy2/VC+4rm/LPH5wDYCedNKHU4yn6tF1a0OrHdIs+UOnAARoBoP16ealv1zSFwklKpZKUTCZ37SccSVCPLkmq7+8nADRygEn0oUGfzjCs9iWMfL7QhpOOGV/zA9PNHADTNRXt27e/HlDoDydImz403BsujJA3lCZfIEnRWAHpxcUFdZ1MJndd6VSSwtEkdapLUfY1j3vXZNUBDPu4o8Z1Kbivfy+NQgiOSKz0/nhUUvYN1Xru2iB5gwXOL3BZYrdFEpRIxCmVSlFZaYqqqgrccMlJcaJPTLrvj6rFuaRUquRJIlJ3Vy//SM+WlbWfGgtJ+vpZI0evcnIWg1663iSAUVFAoX7dSykSTewiQIEISYrEEtSrWwmFi1QCGL1wrUnO64xoIaMtL3lypUlJ8Xj59W3us/wnESyISJaWlj4ASLrtQsWijzWaclqETG+C2lemqLTku3Dyt6s4nSDDn6RHpoXIXqpbxUlJoUj6ESn4N7h/d04gx3HZuaeOnLpxs9pyzX3ERx2Ypf17uWjOMGgqwPk3dQljDIwx5G0GkEBFWuLKhzhOvdiP4w4T8tnrpd2wdd34cDg565VXbiuaMWOG80+IgJzN9WiIu+mow60cwckz7N+L0KNOQ8MOC1+vb4IiGVy3cHZORHBdgqZwbN3ciq0NeXTuoGH/XjYoT8jZQDhq8XSc05btGbB/rAzF1KlTXaJlZjyRembdurWTnricW6dOEvLMP/pwxQMSZUkBEEM27+7CARHtyqlxDqgK0JLl6N8JOHJ0lm58yOFfr9fyJxw36I+247LdD/53J4ALQFx86V1fxBLh+2/6C/HmLeRMmdSCvM2xYStHS1Yg5zAQAZxzCMHBQOCM0NJqQUogFQHuf47hiPOCOHCQlIvuVGzmbN7vgJEXz7nxxguKZ8yY4fyj1PL27Ts2ZXPEczlACMAmQBoWjhouwLmKphZrl+/POdudG9DQlAeYwKThAqrHge0wSAkg76I1Q8w0tBy532f8IQA4f33g8nAoNGpuS+PGkXNukfaEgxRl0uQg7npaQSLEoGgSLVmCFByMERgIjAGOQ8jmCc0Zjo0NDM05jqkn5JBtdp1rHgOPxiIPXXfd4x+34dz9vgMI13WJXXD6QVdv3qa3XHW/y7v1zNF9k1tx8lgbQ7rZKE+4MA3AcRkyWaAlA2RzBMsCGltcmKZE2E94ehEw8jde1NaqcsmDih02G7tfeNHdC8/9zcS6hQsX2t+pBgiwbSdHADgI5BA4A0AuYkEbhhlCLBGHoihQ1cK1Uwpdx0UgGIRUg0gEbICo8L1LABiIGEyP+Z3SN3jwYDljBpxLLz6j4qgzrl0gaXPf1++Vdr+uihxzth9PLhKIBgimoaCp2UE+T7AshkyWoTVLsGzA0ICSBGFgFwunjLVw3+QW7Ns3Qzc+THzDJiVz2vFDL3e+xf3fpQtdAOKCKXd8lSouv+WWv3x54YljNctrcKVvrY2BXQkNTQJbmgQ2NTA07GDYkeXY2sCwvdlFY5MLVRFQFAchn4NFKxn2P9mLmdOb5fI/wx58wo52N931/IKJE0eMeuSRl5a2HX5bu+EfkSJTaWrdgUZHR9i0kGtiAAMMzQWRs2v7jBWyEOxbOkUIBlUvPIllEzw+oCWro6EpD12H+x1FP8rChQutY448sOufpj/0TEmoqWT+PdL2moqsP8OLtz4Cwn4XnEsoCkcm5yAR5fB5OSJFQJHXQTTEEPa6iARshLwubItD1wTWfyXt6x9vUeLJ5P9devX/fdam+53vKpL6thTwK6b9+pqWrPfrY/6YUTY1Ku6Rf1JxzGUqLrpN4sZHgafn21i2ysXX6wscoauAzyOwfUceusZhuwyRIMeqNS72P93EliZDvvWo6nSrbIo+8tjiuaNHDhrWhnyljQsBAO3bJ9ZtbwTGnMfZZ1uCMIOA6wCmxsAYwSXa3Uv8BgFc1wXgwtQ4XAfweIC1270Yf7GGdZtceE33PfomBRQA1iEH1+//4BOL5nUsbSpZ/qB0HKhy6BkBvPMJQyQAWDaDwh1s2tQIn0dA1xlsm7B+k413VhOeme/ilhnAxbcrOH6ajsOnqNjQoLjHTm1RtjX5Np9y0qjLXJe+s+jruwhAAHDMMb/bOm5U34MXrtBbFr21ic24nLkCvM0YMzRnGDZuJXz+FeHjNRY+XWNh0xYL2byLbM6BpnBYFiHg5di4mTD8NyaWrTbFkocUd2SvjO/ZF5c+P3hA7wltRNglic3N2ahluXht+XYMO83FK++FwH2AqjAICTAwMFaQAM7ZLiNYuAqqSxEEHuBY+kkIw8/U8PKrzcxxXBDxFGNsJ7ElY8waMaz/uCeffvW5IV2zRW89rDifbDBF/WlefLHORdAL5C1AShfbGnYgawGbtuTx+ZcWPv3SwmdfEdZuAnY0A+QCmkJwXBePXObSytVb8PJrWnbUgb3GT51667opU6Zgd93/T0s+JkyYIGbMmOGMGjHkwOdfeuO5ycc7bnkqys+6gVgsCNi2C7QhYffbEblwHRvECml3VRIYZ8hkCQDhzovyGDcs4048z2KPviRYn141Jy1b/u7djuOqqiLzXHiXdKlu7W1Z3Fm+KitMzYPHrtbRsSSDnicYCIWKQOSAsQL3Z7NZuK67iyjbGpqx7N48NrZ4MP7cLBq2N2OfKtX1mIx/8Ll3lWU112WzOck5t/v17nbCq298cM/4wRaevFG6s14z+XHTDORzLjwGQMRgOQzZTAtcJw+fPwjHcXd5UgXiA4wRpAA2bGW48jRGTS1b3Sm3Q9TX9zxkzpxX/zp48GDZZvfwQyQAADBjxgwHgHxh1vwX+vat+/WV95FobdnmTD2BYcNWgpB/cwGJAHIL3pDrMmxpFFCVPII+js0NAk0tBSOlKgzHXWrg9sc8/JHrFZx2qOsuWfrhXbW11edwzvO5vMXzjrKxLAa8cq/EuUcZyFitGHPWDtz2lIZwUOxab6fq2ekCEgG2QwgFGB6c68GQExrRsL0ZZ0zQ8Or9kjqUuGjJ8q8zmSznnNl9enU969U33r/n1wdb7pM3S3rwWQ8/4hIdcF34PBwtrRybtrnwmS5MDWjOmbBs4JvlSqyttBFYv4Xh3CMZNL7dmXK7I3p2rz197tzX/tpmY+x/JQuocM7Qsbb2YoDTw1O9+bMmpkkaCSopTlAqlaKS4hTF40nSPWlqV5GiS05J0BsPhemV+0J07QVJGtQnQYGiFPmCaUql0uQNpGjKqVGij0334hN2pS6uUBUBRQtd3bFKdehtLU/LBL16l0pDe0sCGHk9fqrpUEXtKiupqqqKqqurKZ1OFyLPdJpKSlLkMb0EcBrQRaEFN6hESwTRKsPqUac4hr/4LlWVqKmp+j2g0DkTpU3vm+7V58TIHypEsv6iBPmKUjSgd5quOi9BC+6N0rIHwjT19BhVlSdIM+MUixXSHqlUisrL0qR50nTcuCQ9Ns2bBwTV1NRcJgoBl7InqqNdIsjt2xsWlpdXxh98dmOfi0/gVi4nxfKPCLrGsKOFIRxgOOYgwhm/srGjOYM/3pnD068aSEQJ4/ZzMXxfBk0AazcDmSwwd5nAxg0Ku/ZChwU023nomYZBZeUpp2uXmrdXfrDmMFVI3qmcs6paC8fsJ1CaUPDKO1ms+TqDSJEXqqbCcQn5fB5CcIAcfL22AQFvDtedqeKmswgVNS5amwVue4zhiTkO796103RNE6M//PCry644k9mXnq2Ks6/0scsfEBDMhcdg2L8H4bQJwICuDj5fC1z/qMTM+a3oUWvj2FEKypIcn60jbNhMUBWGbY3AAf2AY0a02kde3KTEE2X3r137xVm27chvezzfW6n2QxNTROTG46XPWtmvRs24ssi5/EFDfL6BcMhQjtp2Dt5+P4Mn51pYt6kVYBri8Qh2NLnQVUL3GsLQXkBpkuGDz4D5SxmWvMNQv6+LF2/N4vEXcvZRv8vJLp06PkiMtq1cufqU6grSLpiksGP2dyF9Fj7/TOKiO108/jKQiMcRjQXQuGMHtm5rRnNzM8YP5bjydIn27bNwGwUemSdxzcO2++5HzOrcueZuclzz3fc/OP7eP2j2MeNVcfBvTfb8IomutTb26+6iczXDuk3AK8sFln3I0JJ1EfBxbN68Da6TRSxsYNxQDb07K/jkK4mZ84GIn2HqqS3uUZO38zyl52zZ8vWINvXo/pBSd/Yjjwpdj6nB8ERmh80N+//xpCJauprzj7/MY8GyPJqaCZrG4NgZ+P0BeH1+ENlwHBctrUDOAlJRhoHdXHTfRyDTRHhqEaE1I/DoFRl89EnGGX9eRtTU1j66eePa+qZmN5bP56l/N2LTz5To28MCsoSHX1Aw+TYLG7Z54NgW0tEcpp2i4JgDXcBDWPaOxPk3OViwlEgIlZkGbUulS+esXv3xoU9epTr71HrEoRco4ArHhGEMXtPBilXAKysY1m3hUKULUy8YV84lspkMWlub4ZBENuPCNBkGdxeorTTQq8ZxL7+nga3ZHF3kujv2a27O7nJgfnCt5g/8HZ122mllM5+ZN3pHY+P41sb1+xVMX8GQM3BIWfAcXMeFz++HYRpgjEFwAcYLuaR8ntDY6kJTGLp1IAzqzmA5wKrPgbOPsLF1czMdckGW2Y6LdDIOn9+HD1evgaq5uOTXOi48NA/VS/j6S4EL7yjw2ZWnEkrKbditCq55guNPd+SQzSnoUF2MpsYmrNuwCYIDf73aoEjUZNc9pqGmnENXHCxaTljxEUMmx+D3cKgK4DqFeIOoEFtkMxm0tLQUGJpc2A5Af2NuF2DM9Cdf9Xk8j48dM/S5O++884udONsTBOAA6IgjjqiaNevlV/xGU7yq2MXQ3gpcoeKp+QKff1n4lWM7cBwHruvCth24rtOWKijkjYQoNGaoqoSUEi1ZDscBqso4etW64NzBofsDdi7vHHnJDuGyEEKhADyGgffeXwXHdTCgm4brfivRq1sOaG6LbUwbK1YqOPcWYP6beXAuUFdbjWwuj+3bm+DkN+PPl/pdXVH4I3MBYWhY9h7Dx18CnBF01QG5DizLhmXZsG1713MU3M3C/qVUdstBMZSkgF8NY1CdLOYsyeHjtQLbW4xNffr0GTRr1qyP2vDr/ktGeMKECfyDDz5wS0piPd5//5NTjxtDuYdv1rBhrYdf9oCGpmYJITmEUKCqKjRNg2EYMD0mTI8HmqaBCwHGGBzbQT6fQ2trBi0trXCsVnDksH5DBkvfzeKjz5owe6mNDu1Uns0SPllrQFVccKGgKBhEY+N2fLHOxiOzXOiqhn27cIAzXP+IxNFTbXz0hQ3BgbLSMhAYstlWNDa76NuRUFlusjOnN+LtDzJ4cyWwcXMLmNOCfLYZLS2tyGZysKxCVkRKCU3XYXo88Hi98Hg8MEwDumFA01QIIaGqEtm8wJL3JEYP0nDdVHLWrbGtBW/ZgdJk5JnP13z1aRvuaE+oIE5EqKmunvbJ519NHtHHwg3nGc7zi03x+7sLqsXn4bCdgtTtTJCBFSLXnUHLTo4qRK0uQC7y+TxaWnLIWwSCAMgGYwRFuIhEY5CKAtu2EY1G0dDQgC2bNqI1mwMAHLy/B5y5mDknC4CgKgKRSAyRaBSbNm2CEAKWZWFHQwNcSFi2A5AAGMHQGExThZQKwDgY4+C8cO2MrHePM3ZPwQtOyFgCuTxw0aQ8jhyZdc6d3iJmzpfoUF1x7QcfrJrMGHP/Gff/WCPMOOc0dPCAA+cvfueu4khj+tFLVds0PeK4yxT2wRqGWJDgEt8VKO3cPGMFMjBeKFxyXULeYmjNFWxGJOiiXZoh4HGQdxi+WpfFx583IhiMQtM12LYNIQR8Ph82b9qEXD6HTGsLLNttC4QYdN2EqqpIpdNobm5GLpeDEAK5bA47dmxFVYUfqZgKUxXI5gU+Xutiy7ZCJGvohTQC44WUguMWCPDtRB/nDFIwbN7moqpM4N7JWSisxT70oqz8ZL1/88D+dSe98sqSp1zXZT+02e9HHVITkfzsizWrb7rizMdmv/pF9S1/bq4tTeZx24WMtjQobPG7HIZKkILBpQKyhSgcVDgEtGYKeRPHBUqTwIi+hMMOsNG3Lg/Gc1i5uhlvvrMDGzZl4TgEcvPgXELVCkRgjEHXdeRyOWiaXpAUKWB4fGBCIBgMwrIsZDIZKIpELptFc/N25PIONm/NYs3XLeAsh87tHYweSBjanZAOA80ZwqbtDNsaCY4LSAmoku9KsxAKUu64wOYGwuHDXPz5Ty3u0/ObcMhkV7giPv93vz189P0P/fUNIpI/hPN/cvvPhAkQM2bA0TQV1dVVF7777hfThvXJikcuN+1Zr5vynBsUuIzB1BzkLI6WLINtOyjyAT1qCEN6EHVvn2cu2Vj+oY1Zr1t4410bLZk2juDA8H4KxtXraGjR8LsbGmAYBgL+AAiA1+tFY2MjstkseNv5ouu6UBQFwWAQTU1NYIyhqbERLa2tuOTUACqSLp6ek8Hzi/Ow2pIChgb03kdieF8FvWslVFXBstWcFr6jsGUfAFsaC8GZqQOGSmjKEhgErj/Twqh9m53j/5QVz76ioaam5A+rVq2+jDFGbUlF+0e3DP3U8kHGmDt+zND9nn5xxb1F3u3tHr9CtUviXnH8NIO99ZGLqrSDQV0IQ3vY1Kk072Qsmy9YkefPLHTw+nscLZm/MUpVKcfYISp612pozOh48XXC3Ncbsb0p21ZZrMLv90M3DPh8PmzYsGF3yURRUdEu7m9uakI2V7ATHlNB/b4hHNifI+xtxfIP8nh6YR7vf/Y3N93QOPrsA4weyLB/T831BVV31RdSLHhTsgVvM6xaw1BXxvB/U3K0fXuT86sLLLmx0ffV8CH7nDBrzmuz21LN+DGcjz3UDyUB2M88Mj3y63NuuHPjxo3j/3AS0W8P9bhfbuCsPGG5X2+y+KzXbf7UK4SlqwSyee9aw6PGM81bpKY6GNRdxf77akhEdaz4QGD+cokPP8shn9kGwIGqqjAMA9lMFpZlwTB0xOJxuK6LxsZGAIDP5wMRYdvWrW3qR4Wma8hmMshbFgABqRWhpkLH4G42etZY2Lbdwuw3s1j0loXWLIOiB20rTxsU2VLcs87BmAHAyL7CLY+r7poNkpcmXLp1Zgu/5DbOItHYM9dMOfHk486YuuGncP2eJMBOO+KoqoKamvbnrFy55sr+XVqVwd2AF18XeOdTCdfWN2he75wBfTo83rhj29j33//gmJEDJe9VZ/LmrMSSVQJvr3KRzQniaEVrSwOzHRderw8ejwdbNm9GUVEIpmlgw8aNsPJ5FBeXwHYK/rqqqFi3bi2EkIhGo8hms9ixYwdisShaWlrQ2NgIIRgMM0DEvVCEy/Zp76J/F45IxMby91rdp2bnqKK88vGyitKH5i96/7BMc8swJnLp2rI8Du7vYskqhnnLdKdTx7KLPvrkk2tyOQvfdcKF/2bPF2MMhx46oq8vmH6ZackVvmDJXf379xk5/5npEUVydO3adRIgaOQg0znvpAoqKy0lf7CYIvFSKi0tdrwendpsHpmGSWVlZeTz+igSiVBlVRVVVlZSZWUlhUIhEpxTLBqjcChMgnPy+/xUXlZO5eXl1K5dO4pGoxTw+am0tJQ8prnrvl6PQSXFKTsSKyGPr1BCcu7xpTRhmM9hjFFdXd3piuRYs/KRovr6/fYPxdrdAhF9X/PE3jh41NCBbZ7RHuspY/+Gni9HVSUUKZDN5eE4BW9s3Lj6vjNnvvraH06CC6j87ucMxoUCTTJks3l78+YtUtP1Rp/Pl1u/fn00kUiQ4zhMUzXohr7LFUVbh2U2k8GWLVvg2DYCwSLohg7X/VsMwhhDtjUDh1woikLr1q5jyVRyS1NTk8y0tgbD4ZCtG6rM5wm6Thjdq5FSYceZfDuTB43oO/y5l+a/vPOM2bZdbhiam83m9zjX7+luFwcAz+dt3tKag+OQAkCZPfvm8LPPv/Xo4G5ZdtxBXnbrDJft2LYDquDOli0N7sZNm6XP7198wAEHnNrQ0CACgYArpYSmadB0DQBB1xSoCgdnDM3NOVi2hMcXhzRCsByBlpYcGABNFVBVUfiPaeyaAeH3+9ytW7fK+vr6c/yBwMItW7bKhm1Njiq5s3H9NtzzDLHx+3v46EE5emHO8gfaunGk45DKGNuJfP5zUTk/uLBV0xTE48VPB72Mtr1s2GdNTJBixEgRzFWkJF3Xqby8/FoiYtFo9AXBOZWWlNolpaXUvqqSOlRXUrq4lHQzSoCPpKpTLKxSTYVC3WsV6t5BUodShWJhhaSiE+AlVQtTIp6iqspyqqgobyulTNtCCCoqKlpIRKysrOwmTdNICkGCw1X1KJ04PkGtizx2PMQoFErOaWsMlG2fvziQnDN06NB+KiBo9q2a9cHjQfIXxSiVTLiCczeZTM6ur6/fnzGGjh07ThJCUCQctqsqK6myXTkVFUUJ8FBRQKGxQxS65QKV3rhPpw3PqpSdr5CzSJI9T1BmtqSNz2u09D6N7vidRocOUygUlAQYFAhEqbyshEpLSygcCllSCKqtrT2Vc47+/fuPLi4uniuEoGQi7voCSVr2QIDevN+w2k62rmo72fpljVLZWX44fPjAUYBGl52qWvSh6Q7r5yd/UcqNhIKuaZq5J598MgYAl19+eTgQCGxQFdWprKxwotEEAQZVlki6+kyDvpypEb0piZZzotcZ0SKQNR+Um8soN4+RNR/kLmBErzGiZZxomUJfzdTounM06lAhCFCpKBimivJSR9c0x+/3bZ4yZUoEAFauXFlkGEZzKOh3g6GUO6BniGiVl646TbEAjeqH9Bn/PTVU+FmPIrj44qMqmPA2HNRfcWiV4T55ZZDAfVRRXmJrqkqRSGQuEXEiYlVVVb8XQlBJOmkJxUtBv6CrztKpcZ5OtFQQLQRl54Ja5zJqncsoNw/kLGTkLuLkLGSUX8AoM49Ry2xGTS+DWucwchcyomWCmuepNP1MlUJBSVx4qDgVt4UQ1K5du+t2rp9IJJ5TFYUq25Va4H56YEqQaJXqjh8iHTBv4zlnHFHzSxllsPPoUvd4o0srSwRtn2/YTYtM6tTBR6rupeJ00lKkQvvss88pbdXIIb/Pt85j6C5gOEN6SVr9F4PoLUHOAlDrLFDLLJCzAERLOdHbwqEVwqLXhNU4S1o7XhaW/apq0Qpp0dvcoSUgdyEoO49RZi4newEjWibp07/oNHJfSYDmek3D9Zhm68EHH1zS1ot2rJSSUqmErRt+qm7np4ZFXmpcrNm1lYIMM/wu0ZfGN0ohfqZeEJdSuGVl7W4ke2vPx6cqdiCWE3c9peDd1TbCQYNaWrJCSNE6ZMiQ5wBg7NixLoGZLZksO3cisbk3c1Qns8huJ1gug2EymCFBGVu1n1vEce7V4PWnkKydyGTHY7jsdKyU+xxFsv4Ukudew/kzixS0wLC1sCBddZG3GbINLtrFsnjhGmDyJI7m1hxzXBKJRMAFgAMPPPAlVVVbmptaeNCv0kef2bj9CR2+kC2euFS1ObbvU1w84DYpBf2cpYADwAknjK4CDLrhXM2h96W79nkPpZJeUlWTSorTlqqoFI/HZ0spMWXKFF5TUzNF0xTrmjN0m5ZKys0tqJD8fEa0QqH1swz7d8erVFGsEIRJ4EUfq0bqEdOfnlxT1/OkmrqeJ5mB9IWqmXoUIvQxuEllxSqdf4xCXz6t2PSWJHs+o+xcTrm5jOgtjW4617R1TdrV1VW/JyImhEAskXi2IAVJyzA8FI/5ac1TXqL3QXf8TnfADDrq0FH7/JxVEQeAs04+rBzMzDx+uUaZlR73jCPCpJtRKi1JOYauu7qu09ChQwcCYF6PDkUt+vqwAzSit1Un8zIoO4cTLeZEb6rOtedqbiKqEJh3RyxRcdUl5x/bPhzyIlzkBRGZy+bfGVk2/84IEZnhIi8iIR+mTD61XTzZ7jIw39ZoWKUrfqMRLVEdeoNTZg6nlpcY0UrdmThCJaGEvvR5DQDgI0aM6GsahmPoultRXupoRphOGB+h1rc0eupKlcCM3LHHjmr/c7cFTNdUmN7Isv166tR7H9M2PCEqKy1xdU0j0zTzffr0OXxnpNq5c+dzOFfyQR+3l96jkb0IRK8y+vI53a7vpxBgUDpdfi1RQ7Bx7TORsna1p3Al8iJ40Xpwb17R/KTofoLw5SGCG5gSebG0ovr0dR89ESUib2lpu2mASfv1kvTZc7pNrzOyFoDefdigaFDYgLBrO3S4gvNCmWO/fv0O93g8eVVVqSSddD3eMHVub9g9azXyekPL2+YK/axjAkZEKhfBj44/WKMTxwYcjz/pegzdMU3zqxEjRgzembI488wzS03Tky0v8RHA3S7V0qHluvvOw5pVHOMklMAXk44Y1fvlp25OFYXT9wCebCSs0qhBkv50CqfHL5U0+yaF5two6bGpkqadLGn0IIViYZUAb64oVPzg7ddfWH7yceO6CCXwUSws6M3/0/L0juH06yxtAG5Zsc81TY999NGHVe88nDrooIMGeL3eL3RNOqYv7h43LuicOkEjIf1r2vqg2c+VCBIAevXqNU6RCi263bD7dvZSMJS0NFWhqurqy9t+ZwrBEY2X3lmc1Ghgv2ILYASAjhylUTImSDPDrxBRsEOHqlPAvZl2xZKmn6XQ+ucUi95SbFohHFrKXVrCXXqDFa43uUtvSnvDM6p1wzkqdahQCNxjVVVVnU1EXsOMzI6GBB1zkEYAJ8YY9emWssvTBgVDySfaOjqNNq/oQlVRKBCMW327BWn5Az5b1yR16tT1yJ9zTCAURUD3JJ8f1lvQotsDNhdeSibjlqoq1KFDh/N2dh8eN3FinZC6dfTYoFNZkXCFUNy6upp5QgluDIZijxORNxpPPCqkSuccpdCOeZpFbwmXFoEyc0Etszm1zG7z+2cxanwJ1DQLlJ3LiBYzoreE2zpPs353nEKKqlBROP5XIgokEsX3QwRWV7eveloIaZcWx9wTJ4QdqWh00EEjeu3U75WVlZMURaFkImaD+2n+3UX22KGCpBKd3zbOh//c3FAOwLngrImV2ZYd9SccLOmlpVy4TqGHDGBkmuZWAK6iCHr8mXl/6lxlyViR6a7d6Liqwlgikbpp4/pH2zds3XhCKJx4Mdu8+YinrmbWteeAvCIvs9uJZS0GXeEwg4AZ5WRGuOuNcscX4+QNMGgSyGYJrVtdplBOTjvNoReuFxZ3t44zPEUvr1+/4kyyt9cmU+lLFcnEhq0uBTwa9etoY9act65oQy4JIXYUDtoIcC08/xqJE8coZFvNA48+fGTHtpMv/rMiAGPAPY+8Oikdy6l1lYbzxHyJUFiH6wJtVQJbAGC//fYd1Nq09ZCjR5ru6+8wqamFyoSGhgZfJHJgYyyWmq7xLQNeuVXJHdQ/r+S2WSyfBzTpQi/ilCVpz1vCaPr9nJ19DeNnX83ENfdzNvcthVpItfUQJ0Mh5G0gs81l9T0t5Y071Fws0NQ7nuh+K2PM3bRpU4AIMDVg4QopJo3yOq61ff8ePXuPAUB+v387ETHbdikS8WHGXBXtErrTviQnZs5679dth/V8j+ntPRD9Oq77pcFYp2PPP5rjsbkq/2qTQMjnWJs3b1W8Pt+Gmpqa15cvX840PXZ1fW8HxXGTVn7K4DcZsq2F82UisHCECUNhaJckkW8t3F33CzQ2SeeG223x4CxXfrFeg2OJbeDKVwDycHMVXKFIWdySE0dw/HaCdMJFtsjuAHJNhNKoK3QVaG4hRkSssrKSHJdg6hyr1gC6pmHMgGZ6avHqy4jee+miix5e+cUXX3y1bdu2kkQsbG1q0JT7Z4FPHCnwx7u2HEqbZ/6eRcc2/9Dyw/+I8a3t1OPggE/SbZdE7OKSlOvz+mzOOYUjkZXjxo3rAgD77ttnjKpotOgev33EQQnyh9KUTMRtVVXdHj16HAEAt9/+uzSYf9P4oYpD76gOLeP0wo2aXVWmEJi3NRIru/r0k47sFC7yIhQ0URQwUBT04NxzT66LxkungfuaS1KSZlyl2rREEi3T3GMPkg7g3XHxeZMqAaC2trZeSunGoxEnUJSi0UOStOR+n23qCnXs2HkSABx22GG10Wj0Dc44+f1+K5lKuLdOjtohv0I1dV2PAH7cJMd/r/GVAron/lT/7jqNO6A4B+ikqgqVl5ffs379es9OSSkurb2gNClp4T0RK5VOUXG6mBLxmK2qKvXr1++InTfct0/PwwCFZlyh5u75vWIxLikYjP/1rcX3pN5bcn+ioqLmNKHFH4CMzoUSnS+0+IMVVR1Pe/mpm1NEi6KRSOpBQKEbzlbsubcYWUBS9+67Zs6hY5cuQxQpKRIOO+l0ikLhJC24PWbVVAgKhMsvJyq4mUSkVlRU3KUqksB0GlNflh/a1yBFj8xR97Ax/pdsyJgxY+oM08gM6BXKaYpKXo+Z6dat2yk7T6N2zmk74ojx7VVVb540PujWVJe46XSJ6zFN1zRNe+LEiR3a7qlIKVBSUvGgriskpEYlJRUXUeP8SCiSvh3w2LGIRvV9JB03WqXjxyg0rJ9CyZhGYB6nKJy8d91HT0Srq2t+y6VGpikonS6e1RZESQA4+eST0x6PJ6NrGqVSxW5FRYpOmBByDUPPDxs2rOvue5ZSonPnbqd4PGZWUxUa2CuUM0wjM2TIkI7/9ah4Z95/3333HeLzeUhTJRUVFX04cuTInt8aDckA4KGHbvTrumdL9zqDKkoTrs8XsDnn1LFjx/PaDrt3/Z6IlG7devymX7/eow4/fEw3ofjXFccVuvFslTY+q1i0VFr0lrRpubRpqbS2vKBYt56vU3laISZ9mw477OB9+/bsObq2ttPlt912RdFu+xCMMXTp0uVkIQR5TK9TWZF29+3uJ103Wy+44ILibzWBybYArV8oFPpYVSR5PAZ17tx56H/xHQx/F/3y2tqOZ1VUVF45c+b9we8w8AIAunXrOUbXVFpwi2l3q/GSkB5b01Tq0aPHsN0fdveCgROOmlBlmt7sAX0FbXxRz9Obgpx5oMxsRi2zGLXMYZSdw8hZwIiWKbRllmGNHijJND3ugQcO7vo9TMOGDx/ezzR0korpdKoM0or7vVbAr1BJSftJ37F/CQAzZ84MlpSUXN2uXbsLiEj8nNMS/O+PJwFfUdktXao5rX/Wb9W0T1IsnrI0VaHi4uIH2soMd+cmZTAga2rqpnhMQZuf13P0Oqh5VgHhtLDtBGwJI3pVUHYep+bZnOh1UO5Vby5cJCgaTV03eDAkAPXvx+iXTFekpHg8YVWUJWn9s35rv+6cNDP1qJT8uzib/ycQ9a96Q/J7mhIcxyGlaXvj/iP7MMxbofJPvmYwdMZcgmtZVlVbycnuLp2zEHCGDKl5KJs3tk++y5ZQVfJ4CFpQuOsbVWfRSo7Fb3Os2yYcLSRcj0mAotDFd2bEtkY9O2xYl/sXLoSNb1auEeccmUymMxGRpnJ8tYnhhbdMfmB/hlymZbBlfWG0VT+wb41x2H3s8C8Dds7fOfyQ0Z0Bg569wXQPGZ6iQKiYioL+vJSSOnXqdPr36FMBAJ06dfo1oNDiu43s2udV+9BhgoqCkriiu0LR7aBf0IQDJK15XrdXPFjweqpray/Yza783T07d+48SVEU8nk9VjCUovoBCZp3l88RQqVBgwYN/Lno9z0WJ4QTledVpCW9cGvUSqXTFItGLABUXl5+b5u3JL5/FrSCUCgxPx3jlIwIYkpoae/ePS446IDBY0cMGzS6T69ek4UaeTMaklQc51QUji1p09Hfp6eFEALt27e/ijFGoVDQCoYT9PSNIWufSknheNWlba0B/xMvluGaKiDV+MtHjFDp4lNStu5J2lIwihcm2op/MleOA2DnnHNqSSxW+lhFZc0NPXv2vALwLQeUTYDcDPje7tGr19Xt23e8Nhor+fM555xa8k9ULNs5oTeVSj0vGEg149bZR6fsYw6SBB56Vdfk/8TLHBgA3Hz55DBj+vZLTvJTn25pGxAUCPjXnn322end1dQ/A0UKVFVV/b7IL+i3R2g091aNFtyh0XmTNAoFOFVXV1+jqvKHll1yAPy2224rCoVCHwOc9umQsqecEiCpmrkLLzyz9Bf/UoedoXrNPr3GRcMq/faYpKUohm0aera+vjC68Z+NMNtdlRE9IYQSWDy0l2LTai1PrzOXXmUufaxbowZKWzfjH+wmUT84jpkwYUInn9fTwph0Tp6YyqfiKhWXdTz8l1YP9D3VcRy+QPL2Lvv4nF5dQhnGBPXs2e2on/BwYmeagnGVnr1GsZ1XOdmLGM29WbWFUKhLp07H/tj77mSSwYMHTOBC0j61wUzXfYJuIJB8SAj+izfETFEkfL7AO9GQRqoiqKys3c1tPr/y0+yJhM+fmFtTwclarNn0hmb3qBOkm9Gds5h/ykR3hTGG6uqaaZqqUKhIpUCw6CNVVX/xdkAwxtChfftzvV5fQyqVfritie2nRpECAI458uCugOE8PEXLPzvdyAMajT2ofsC/4DoyAFJRFJSWld3g8fgaqqqqfr9bL8Av3BIzhjunT4/srO//F7lKCMGRSJbfm4hKSscFRSKpGf/gvQI/eq/Tp0+PMMb+915dtYcqChgAfvPNl4djsdSMUCjx1HnnnZbYg10r/H/1fWJ7/IEK8yf4L2Kv//WF/l2FwLvlaf73X0O7F/bCXtgLe2Ev7IW9sBf2wl74n4D/B8AZ+Dzl373EAAAAAElFTkSuQmCC" width="44" height="44" alt="CauseScout">
+<span><b>Cause</b>Scout</span>
+</a>
+<nav aria-label="Main">
+<a href="#network">Network</a>
+<a href="#machine">Machine</a>
+<a href="#pricing" data-nav="pricing">Pricing</a>
+<a href="#contact">Contact</a>
+<a href="#pricing" class="btn btn-primary" style="min-height:42px;padding:0 18px;font-size:15px">Try free</a>
+</nav>
+</div>
+</header>
+
+<main>
+<div id="page-home">
+
+<section class="sec mist">
+<div class="wrap hero">
+<div class="hero-copy">
+<div class="eyebrow">For networks and machines</div>
+<h1>Find the cause. Show the evidence.</h1>
+<p class="lead">Start it and it scans on its own. Click a device that misbehaves, and CauseScout tells you what it means and what to check first.</p>
+<div class="ctas">
+<a href="#pricing" class="btn btn-primary">Try Network free for 14 days</a>
+<a href="#contact" class="btn btn-ghost">Book a demo</a>
+</div>
+<p class="fine">Works offline · No telemetry · Changes nothing on your devices</p>
+</div>
+<div class="app-stage">
+<div class="app" role="img" aria-label="CauseScout Network dashboard: one access point is losing replies, and CauseScout explains what that means">
+<div class="app-bar"><span class="dots"><i></i><i></i><i></i></span><span class="app-title">CauseScout Network</span><span class="pill-crit">▲ 1 critical · 1 warning</span></div>
+<div class="app-body">
+<div class="app-row app-head"><span>IP</span><span>Vendor / hostname</span><span class="num">Loss</span><span>Health</span></div>
+<div class="app-row g"><span class="mono">192.168.10.1</span><span>Core switch<small>Cisco Systems</small></span><span class="num mono">0 %</span><span><b class="tag on">online</b></span></div>
+<div class="app-row g"><span class="mono">192.168.10.21</span><span>PLC-Line2<small>Siemens AG</small></span><span class="num mono">0 %</span><span><b class="tag on">online</b></span></div>
+<div class="app-row o sel"><span class="mono">192.168.10.37</span><span>AP-Hall-B<small>Rajant Corporation</small></span><span class="num mono">27 %</span><span><b class="tag lose">losing replies</b></span></div>
+<div class="app-row g"><span class="mono">192.168.10.44</span><span>HMI-Line2<small>Beckhoff Automation</small></span><span class="num mono">0 %</span><span><b class="tag on">online</b></span></div>
+<div class="app-row r"><span class="mono">192.168.10.52</span><span>Drive-07<small>ABB</small></span><span class="num mono">100 %</span><span><b class="tag down">down</b></span></div>
+</div>
+</div>
+<div class="explain" aria-hidden="true">
+<div class="explain-k">What this means</div>
+<div class="explain-h">Losing 27 % of its replies, since 14:10</div>
+<p>Single replies go missing here and there. That is typical of a damaged cable or connector, a failing switch port, or two ends that disagree on speed or duplex.</p>
+<div class="explain-k" style="margin-top:10px">Check first</div>
+<p>1. Try another cable, or another switch port.<br>2. Trace the path: if the losses start at one hop, that link is the problem.</p>
+<div class="explain-b"><span>Trace the path</span><span>Pin it</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="strip">
+<div class="wrap">
+<strong>Built for</strong><span>Wi-Fi technicians &amp; MSPs</span><span>Energy &amp; wind</span><span>Automation</span><span>Manufacturing</span><span>Healthcare</span>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<div class="head center"><h2>From symptom to cause in three steps</h2></div>
+<div class="steps">
+<div class="step"><span class="n">1</span><h3>It scans on its own</h3><p>Start CauseScout. It picks the right network card and colours every device by health.</p></div>
+<div class="step"><span class="n">2</span><h3>It explains what it sees</h3><p>Click a device in trouble. You get what it means in plain words, and what to check first.</p></div>
+<div class="step"><span class="n">3</span><h3>You hand over the proof</h3><p>Trace the path, record the fix, and export a PDF report for the customer.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec mist" id="products">
+<div class="wrap">
+
+<div class="prod" id="network">
+<div class="prod-copy">
+<div class="eyebrow">CauseScout Network</div>
+<h2>See where your network breaks.</h2>
+<p class="lead">A Windows tool that goes with the technician from site to site.</p>
+<ul class="ticks">
+<li>Explains each problem in plain words</li>
+<li>Live graphs and every ping kept in history</li>
+<li>A map of what is connected where</li>
+</ul>
+<a href="#pricing-network" class="link">From $99 a month →</a>
+</div>
+<div class="app" role="img" aria-label="Live graphs in CauseScout Network: one device with lost replies, one healthy">
+<div class="app-bar"><span class="dots"><i></i><i></i><i></i></span><span class="app-title">Live graphs</span><span class="app-sub">Show the last 2 min</span></div>
+<div class="app-body" style="padding:12px;display:flex;flex-direction:column;gap:12px">
+<div class="graph o">
+<div class="graph-h"><span><b class="mono">192.168.10.37</b> AP-Hall-B</span><span class="mono">avg 270 ms · loss 21 % <b class="tag lose">lossy</b></span></div>
+<svg viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><g stroke="#1d2a26" stroke-width="1"><path d="M0 22H400M0 45H400M0 68H400"/></g><path d="M0 40H400" stroke="#C6534A" stroke-dasharray="4 4" stroke-width="1"/><g stroke="#C6534A" stroke-width="1.5" opacity=".8"><path d="M118 0V90M262 0V90"/></g><polyline fill="none" stroke="#2BD46B" stroke-width="2" points="20,24 50,22 80,30 108,26"/><polyline fill="none" stroke="#2BD46B" stroke-width="2" points="128,14 160,22 196,18 230,12 252,16"/><polyline fill="none" stroke="#2BD46B" stroke-width="2" points="272,24 300,18 336,20 370,16 398,18"/></svg>
+</div>
+<div class="graph g">
+<div class="graph-h"><span><b class="mono">192.168.10.21</b> PLC-Line2</span><span class="mono">avg 2.0 ms · loss 0 % <b class="tag on">online</b></span></div>
+<svg viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><g stroke="#1d2a26" stroke-width="1"><path d="M0 22H400M0 45H400M0 68H400"/></g><polyline fill="none" stroke="#2BD46B" stroke-width="2" points="0,70 34,70 66,62 98,72 132,58 166,40 200,71 234,70 268,58 300,70 334,70 366,71 400,70"/></svg>
+</div>
+</div>
+</div>
+</div>
+
+<div class="prod flip" id="machine">
+<div class="prod-copy">
+<div class="eyebrow">CauseScout Machine</div>
+<h2>Find the cause. Prove the fix.</h2>
+<p class="lead">For PLC, drives, motors, fieldbus and CAN. Used from a browser or an iPad.</p>
+<ul class="ticks">
+<li>Likely causes, with the evidence</li>
+<li>A guided fix with safety notes</li>
+<li>Any number of users per plant</li>
+</ul>
+<a href="#pricing-machine" class="link">From $199 a month →</a>
+</div>
+<div class="app" role="img" aria-label="Example diagnosis in CauseScout Machine">
+<div class="app-bar"><span class="dots"><i></i><i></i><i></i></span><span class="app-title">Line 2 · Conveyor stops</span><span class="app-sub">Health 62</span></div>
+<div class="app-body" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+<div class="explain-k">Most likely causes</div>
+<div class="ai-card"><div style="display:flex;justify-content:space-between"><b>CAN bus termination</b><span class="mono">71 %</span></div><div class="bar-l"><i style="width:71%"></i></div><small class="ev">For: error frames rise with cable length · Against: none</small></div>
+<div class="ai-card"><div style="display:flex;justify-content:space-between"><b>24 V supply dip</b><span class="mono">18 %</span></div><div class="bar-l"><i style="width:18%;background:#9AA6A2"></i></div></div>
+<div class="ai-card"><div style="display:flex;justify-content:space-between"><b>Drive overcurrent</b><span class="mono">7 %</span></div><div class="bar-l"><i style="width:7%;background:#9AA6A2"></i></div></div>
+<div class="explain" style="position:static;width:auto;box-shadow:none"><div class="explain-k">Next best check</div><p>Measure the resistance between CAN-H and CAN-L at the last node. Expect about 60 Ω.</p></div>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap prod">
+<div class="prod-copy">
+<div class="eyebrow">Site AI · Network Pro</div>
+<h2>An AI that learns your site. Not your secrets.</h2>
+<p class="lead">It learns what is normal at each site and tells you what is not. A model on your own PC explains it, offline too.</p>
+<ul class="ticks">
+<li>Runs locally, with no internet needed</li>
+<li>Names and addresses become codes before anything leaves</li>
+<li>You see exactly what would be sent</li>
+</ul>
+</div>
+<div class="app" role="img" aria-label="Site AI in CauseScout Network">
+<div class="app-bar"><span class="dots"><i></i><i></i><i></i></span><span class="app-title">Site AI</span><span class="app-sub">Line 2 · Hall B</span></div>
+<div class="app-body" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<div class="ai-card"><div class="explain-k">What is unusual now</div><p><b>AP-Hall-B</b> loses replies every weekday between 06:00 and 06:20. It did not do this last week.</p></div>
+<div class="ai-card"><div class="explain-k">Ask about this site</div><div class="ai-q">Why do the cameras behind one switch drop at night?</div></div>
+<div class="ai-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span><div class="explain-k">The model on this PC</div><span class="mono" style="font-size:13px">phi4-mini · runs offline</span></span><b class="tag on">ready</b></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec navy">
+<div class="wrap">
+<div class="head">
+<h2 style="color:#fff">Built to be trusted on critical sites</h2>
+</div>
+<div class="tiles">
+<div class="tile"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></div><h3>Asks first</h3><p>Sends nothing until you say yes.</p></div>
+<div class="tile"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><h3>Read-only</h3><p>Asks your devices questions. Never changes their settings.</p></div>
+<div class="tile"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>No telemetry</h3><p>Nothing about you or your network goes to us.</p></div>
+<div class="tile"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></div><h3>ISO 27001 &amp; NIS2</h3><p>Every action written down as a report you can hand over.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<div class="head">
+<h2>One faster fix a month pays for it.</h2>
+<p class="lead">Example: a technician at €90 an hour, a stopped line at €1,000 an hour.</p>
+</div>
+<div class="stats">
+<div class="stat"><strong>1 hour</strong><span>of technician time pays for Network Standard</span></div>
+<div class="stat"><strong>1 trip</strong><span>saved pays for Network Pro</span></div>
+<div class="stat"><strong>18 min</strong><span>of a stopped line pays for Machine Pro</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec mist" id="contact">
+<div class="wrap">
+<div class="head center">
+<h2>Get started</h2>
+</div>
+<div class="cards3">
+<a href="#pricing" class="cta-card"><h3>Try Network free</h3><p>14 days with everything open, straight from the app.</p><span class="link">See plans →</span></a>
+<a href="mailto:info@causescout.com?subject=CauseScout%20Machine%20quote" class="cta-card"><h3>Get a quote for Machine</h3><p>Priced per plant, with any number of users.</p><span class="link">Contact us →</span></a>
+<a href="mailto:info@causescout.com?subject=CauseScout%20demo" class="cta-card"><h3>Book a demo</h3><p>20 minutes on your own installation.</p><span class="link">Book a time →</span></a>
+</div>
+</div>
+</section>
+
+</div>
+<div id="page-pricing" hidden>
+
+<section class="sec mist" style="padding-bottom:64px">
+<div class="wrap">
+<div class="head center" style="margin-bottom:32px">
+<h1 style="font-size:48px">Simple pricing</h1>
+<p class="lead">Try CauseScout Network free for 14 days. No surprises after that.</p>
+</div>
+<div class="toggles">
+<div class="seg" role="group" aria-label="Billing">
+<button type="button" data-bill="year" aria-pressed="true">Yearly</button>
+<button type="button" data-bill="month" aria-pressed="false">Monthly</button>
+</div>
+<div class="seg" role="group" aria-label="Currency">
+<button type="button" data-cur="USD" aria-pressed="true">USD</button>
+<button type="button" data-cur="EUR" aria-pressed="false">EUR</button>
+<button type="button" data-cur="DKK" aria-pressed="false">DKK</button>
+</div>
+</div>
+<p class="fine" style="text-align:center;margin-top:16px"><strong style="color:var(--navy)">Founding customers:</strong> 30% off and your price locked for 24 months. First 20 customers.</p>
+</div>
+</section>
+
+<section class="sec" id="pricing-network" style="padding-top:72px;padding-bottom:40px">
+<div class="wrap">
+<div class="group-title"><h2 style="font-size:30px">CauseScout Network</h2><p>Per technician. The licence goes with you from job to job.</p></div>
+<div class="plans">
+<div class="plan">
+<div><h3>Standard</h3><p class="who">See the network and find where it breaks.</p></div>
+<div><div class="price"><span data-p="ns">$99</span><small> /month</small></div><div class="sub" data-sub="ns">billed yearly</div></div>
+<ul class="ticks">
+<li>Live view, charts and full history</li>
+<li>Path tracing, hop by hop</li>
+<li>Network map with Wi-Fi signal</li>
+<li>Baselines to spot what changed</li>
+<li>Guide me <span class="badge">Coming in 2.86</span></li>
+</ul>
+<a href="#pricing-start" class="btn btn-ghost">Start free trial</a>
+</div>
+<div class="plan dark">
+<div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>Pro</h3><span class="badge" style="background:var(--blue);color:#fff">Recommended</span></div><p class="who">For industrial and demanding networks.</p></div>
+<div><div class="price"><span data-p="np">$189</span><small> /month</small></div><div class="sub" data-sub="np">billed yearly</div></div>
+<ul class="ticks">
+<li>Everything in Standard, plus:</li>
+<li>Site AI that learns what is normal</li>
+<li>Switch ports, SNMP and diagnostics</li>
+<li>Industrial discovery: EtherNet/IP, Modbus, BACnet</li>
+<li>Remote agents and a background collector</li>
+</ul>
+<a href="#pricing-start" class="btn btn-primary">Start free trial</a>
+</div>
+</div>
+<div class="addon">
+<div style="display:flex;align-items:center;gap:16px"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00876A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><div><strong>Add 24/7 site monitoring</strong><p class="fine">Checks around the clock with e-mail alerts. Per site.</p></div></div>
+<div style="font-size:22px;font-weight:700"><span data-p="mon">$59</span><span class="fine" style="font-weight:500"> /month</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="pricing-machine" style="padding-top:56px;padding-bottom:40px">
+<div class="wrap">
+<div class="group-title"><h2 style="font-size:30px">CauseScout Machine</h2><p>Per plant, with any number of users.</p></div>
+<div class="plans">
+<div class="plan">
+<div><h3>Standard</h3><p class="who">Find the cause. Fix it. Prove it.</p></div>
+<div><div class="price"><span data-p="ms">$199</span><small> /month</small></div><div class="sub" data-sub="ms">billed yearly</div></div>
+<ul class="ticks">
+<li>Diagnosis with evidence for and against</li>
+<li>Guided fix, then proof that it held</li>
+<li>CAN bus, CANopen and Modbus TCP</li>
+<li>Works on iPad</li>
+<li>ISO 27001 and NIS2 compliance pack</li>
+</ul>
+<a href="mailto:info@causescout.com?subject=CauseScout%20Machine%20Standard%20quote" class="btn btn-ghost">Get a quote</a>
+</div>
+<div class="plan">
+<div><h3>Pro</h3><p class="who">An AI that stays on site.</p></div>
+<div><div class="price"><span data-p="mp">$349</span><small> /month</small></div><div class="sub" data-sub="mp">billed yearly</div></div>
+<ul class="ticks">
+<li>Everything in Standard, plus:</li>
+<li>Local AI assistant, never in the cloud</li>
+<li>Live instruments over LAN and USB</li>
+<li>Spectrum and VNA cable tests</li>
+<li>SIEM forwarding</li>
+</ul>
+<a href="mailto:info@causescout.com?subject=CauseScout%20Machine%20Pro%20quote" class="btn btn-ghost">Get a quote</a>
+</div>
+</div>
+<p class="fine" style="margin-top:16px">Machine can't be bought in the app yet. Contact us and we'll send a quote.</p>
+</div>
+</section>
+
+<section class="sec" style="padding-top:56px;padding-bottom:72px">
+<div class="wrap">
+<div class="complete navy">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:560px">
+<div style="display:flex;align-items:center;gap:12px"><h2 style="font-size:30px;color:#fff">CauseScout Complete</h2><span class="badge">Coming</span></div>
+<p style="color:#CBD5E1">Network Pro and Machine Pro for one technician, on up to three plants.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px">
+<div><div class="price"><span data-p="cp">$849</span><small style="color:#94A3B8"> /month</small></div><div class="sub" style="color:#94A3B8">Extra plant +<span data-p="extra">$229</span>/month</div></div>
+<a href="mailto:info@causescout.com?subject=CauseScout%20Complete" class="btn btn-primary">Get a quote</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec mist" style="padding-top:72px;padding-bottom:72px">
+<div class="wrap">
+<details class="compare">
+<summary>Compare all features <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="transition:transform .2s"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="tablebox">
+<table>
+<thead><tr><th scope="col">CauseScout Network</th><th scope="col" class="c">Free</th><th scope="col" class="c">Standard</th><th scope="col" class="c">Pro</th></tr></thead>
+<tbody>
+<tr><th scope="row">Dashboard and site data</th><td class="c y">✓</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Internet speed test</th><td class="c y">✓</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Live view, charts and history</th><td class="c n">–</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Logs and call audio (RTP)</th><td class="c n">–</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Path tracing</th><td class="c n">–</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Network map</th><td class="c n">–</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Service fingerprinting</th><td class="c n">–</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Baselines</th><td class="c n">–</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Guide me (from 2.86)</th><td class="c n">–</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Site AI</th><td class="c n">–</td><td class="c n">–</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Background collector</th><td class="c n">–</td><td class="c n">–</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Remote agents</th><td class="c n">–</td><td class="c n">–</td><td class="c y">✓</td></tr>
+<tr><th scope="row">SNMP v1, v2c, v3</th><td class="c n">–</td><td class="c n">–</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Diagnostics: DNS, MTU, DHCP, TLS, loops</th><td class="c n">–</td><td class="c n">–</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Switch ports (LLDP, CDP, UniFi)</th><td class="c n">–</td><td class="c n">–</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Industrial discovery</th><td class="c n">–</td><td class="c n">–</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Noise monitor</th><td class="c n">–</td><td class="c n">–</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Research jobs</th><td class="c n">–</td><td class="c n">–</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Wi-Fi mesh test plan</th><td class="c n">–</td><td class="c n">–</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Remote screen</th><td class="c n">–</td><td class="c n">–</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Traffic generator</th><td class="c n">–</td><td class="c n">–</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Android watchdog</th><td class="c n">–</td><td class="c n">–</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Command line and local API</th><td class="c n">–</td><td class="c n">–</td><td class="c y">✓</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th scope="col">CauseScout Machine</th><th scope="col" class="c"></th><th scope="col" class="c">Standard</th><th scope="col" class="c">Pro</th></tr></thead>
+<tbody>
+<tr><th scope="row">Guide me interview</th><td class="c"></td><td class="c y">✓</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Diagnosis with evidence</th><td class="c"></td><td class="c y">✓</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Fix and prove</th><td class="c"></td><td class="c y">✓</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Learns your plant</th><td class="c"></td><td class="c y">✓</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Modbus TCP, PLC traces, data loggers</th><td class="c"></td><td class="c y">✓</td><td class="c y">✓</td></tr>
+<tr><th scope="row">CAN bus and CANopen (listen-only)</th><td class="c"></td><td class="c y">✓</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Instrument register and imports</th><td class="c"></td><td class="c y">✓</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Sessions and PDF reports</th><td class="c"></td><td class="c y">✓</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Plant map, signals, fault library</th><td class="c"></td><td class="c y">✓</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Training simulator</th><td class="c"></td><td class="c y">✓</td><td class="c y">✓</td></tr>
+<tr><th scope="row">iPad</th><td class="c"></td><td class="c y">✓</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Roles, two-step sign-in, audit log</th><td class="c"></td><td class="c y">✓</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Local AI assistant</th><td class="c"></td><td class="c n">–</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Live instruments (SCPI, RF Explorer, VNA)</th><td class="c"></td><td class="c n">–</td><td class="c y">✓</td></tr>
+<tr><th scope="row">Spectrum and VNA cable tests</th><td class="c"></td><td class="c n">–</td><td class="c y">✓</td></tr>
+<tr><th scope="row">SIEM forwarding</th><td class="c"></td><td class="c n">–</td><td class="c y">✓</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+</div>
+</section>
+
+<section class="sec" id="pricing-start">
+<div class="wrap" style="max-width:860px">
+<h2 style="margin-bottom:32px">Questions</h2>
+<div class="faq">
+<details><summary>How do I start the free trial?</summary><p>Download CauseScout Network and start the 14-day trial straight from the app. Everything is open while you try it.</p></details>
+<details><summary>What is free, with no licence?</summary><p>The dashboard, your own site data, the internet speed test and three monitoring checks stay free.</p></details>
+<details><summary>How do I buy Machine or Complete?</summary><p>They can't be bought in the app yet. <a href="mailto:info@causescout.com?subject=CauseScout%20quote">Contact us</a> and we'll send a quote.</p></details>
+<details><summary>Yearly or monthly?</summary><p>Both are subscriptions. Paying month by month costs about a fifth more. Nothing is sold outright.</p></details>
+<details><summary>Can I move from Standard to Pro?</summary><p>Yes, at any time. Nothing is paid twice.</p></details>
+<details><summary>Does it work on sites with no internet?</summary><p>Yes. A licence can be for one PC, a site or several PCs, and it works offline.</p></details>
+<details><summary>How do I pay?</summary><p>On Stripe's own page. Your card is never typed into CauseScout. Prices exclude VAT.</p></details>
+<details><summary>We have many plants or technicians.</summary><p>From 6 plants or 5 technicians, <a href="mailto:info@causescout.com?subject=CauseScout%20enterprise">contact us</a> for an enterprise price.</p></details>
+</div>
+</div>
+</section>
+
+</div>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© 2026 CauseScout · Aalborg, Denmark · CVR [CVR-NR]</span>
+<span><a href="#home">Home</a> · <a href="#pricing">Pricing</a> · <a href="mailto:info@causescout.com">info@causescout.com</a></span>
+</div>
+</footer>
+
+<script>
+(function () {
+  // A month, paid yearly. Monthly billing costs 20% more.
+  var base = {
+    USD: { ns: 99,  np: 189,  mon: 59,  ms: 199,  mp: 349,  cp: 849,  extra: 229 },
+    EUR: { ns: 89,  np: 169,  mon: 49,  ms: 179,  mp: 299,  cp: 749,  extra: 199 },
+    DKK: { ns: 695, np: 1295, mon: 375, ms: 1345, mp: 2295, cp: 5595, extra: 1495 }
+  };
+  var MONTHLY = 1.2;
+  var state = { cur: 'USD', bill: 'year' };
+  function fmt(cur, n) {
+    var s = Math.round(n).toLocaleString('en-US');
+    return cur === 'USD' ? '$' + s : cur === 'EUR' ? '€' + s : 'DKK ' + s;
+  }
+  function render() {
+    var b = base[state.cur];
+    document.querySelectorAll('[data-p]').forEach(function (el) {
+      var v = b[el.getAttribute('data-p')];
+      el.textContent = fmt(state.cur, state.bill === 'year' ? v : v * MONTHLY);
+    });
+    document.querySelectorAll('[data-sub]').forEach(function (el) {
+      var v = b[el.getAttribute('data-sub')];
+      el.textContent = state.bill === 'year' ? fmt(state.cur, v * 12) + ' billed yearly' : 'billed monthly';
+    });
+    document.querySelectorAll('[data-cur]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-cur') === state.cur); });
+    document.querySelectorAll('[data-bill]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-bill') === state.bill); });
+  }
+  document.querySelectorAll('[data-cur]').forEach(function (x) {
+    x.addEventListener('click', function () {
+      state.cur = x.getAttribute('data-cur');
+      try { localStorage.setItem('cs-currency', state.cur); } catch (e) {}
+      render();
+    });
+  });
+  document.querySelectorAll('[data-bill]').forEach(function (x) {
+    x.addEventListener('click', function () { state.bill = x.getAttribute('data-bill'); render(); });
+  });
+  var saved = null;
+  try { saved = localStorage.getItem('cs-currency'); } catch (e) {}
+  if (!saved) {
+    var lang = (navigator.language || '').toLowerCase();
+    if (lang.indexOf('da') === 0) saved = 'DKK';
+    else if (/^(de|fr|nl|es|it|fi|pt|el|sk|sl|et|lv|lt)/.test(lang)) saved = 'EUR';
+  }
+  if (saved && base[saved]) state.cur = saved;
+  render();
+})();
+</script>
+<script>
+(function () {
+  var home = document.getElementById('page-home');
+  var pricing = document.getElementById('page-pricing');
+  var navP = document.querySelector('[data-nav="pricing"]');
+  function route() {
+    var h = location.hash || '#home';
+    var isPricing = h.indexOf('#pricing') === 0;
+    home.hidden = isPricing;
+    pricing.hidden = !isPricing;
+    if (navP) { if (isPricing) navP.setAttribute('aria-current', 'page'); else navP.removeAttribute('aria-current'); }
+    document.title = isPricing ? 'Pricing – CauseScout' : 'CauseScout – Find the cause. Show the evidence.';
+    var target = (h === '#home' || h === '#pricing') ? null : document.getElementById(h.slice(1));
+    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
